@@ -1,0 +1,5 @@
+{
+  "name": "atiraqi-motion-engine",
+  "private": true,
+  "dependencies": { "@fontsource/cairo": "^5.0.0" }
+}

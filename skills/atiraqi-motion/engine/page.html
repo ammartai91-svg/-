@@ -1,0 +1,97 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:C;font-weight:300;src:url(fonts/cairo-arabic-300-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:C;font-weight:300;src:url(fonts/cairo-latin-300-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:C;font-weight:800;src:url(fonts/cairo-arabic-800-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:C;font-weight:800;src:url(fonts/cairo-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:transparent}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:C,sans-serif}
+.abs{position:absolute}
+.big{position:absolute;left:0;width:1080px;top:335px;text-align:center;font-weight:800;color:#0c0c0e;line-height:1.15;white-space:nowrap;opacity:0;
+ text-shadow:0 0 14px rgba(255,255,255,.95),0 0 34px rgba(255,255,255,.8),0 4px 0 rgba(255,255,255,.55)}
+#small{position:absolute;left:0;width:1080px;top:528px;text-align:center;font-weight:300;font-size:46px;font-weight:800;color:#0c0c0e;opacity:0;
+ text-shadow:0 0 12px rgba(255,255,255,.95),0 0 28px rgba(255,255,255,.85)}
+.glass{position:absolute;background:rgba(255,255,255,.93);color:#111;box-shadow:0 22px 60px rgba(0,0,0,.30),inset 0 0 0 2px rgba(255,255,255,.9);opacity:0;box-sizing:border-box}
+.dark{background:rgba(20,20,22,.88);color:#fff;box-shadow:0 22px 60px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.12)}
+.ic{width:64px;height:64px;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center;flex:none}
+.ic svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.row{display:flex;align-items:center;gap:18px}
+.lbl{font-weight:300;font-size:30px;color:#555}
+.num{font-weight:800;font-size:132px;line-height:1;letter-spacing:2px;direction:ltr}
+#pills{position:absolute;top:84px;left:0;width:1080px;display:flex;justify-content:center;gap:22px;direction:rtl}
+.pill{position:relative;opacity:0;height:104px;padding:0 34px 0 26px;border-radius:52px;font-weight:800;font-size:46px;white-space:nowrap}
+</style></head><body><div id="root"><div id="shake" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+<div id="small"></div>
+<div id="statA" class="glass" style="left:190px;top:66px;width:700px;height:262px;border-radius:44px;padding:28px 44px;text-align:center">
+ <div class="lbl">المبلغ المصروف · مشاريع المجاري</div><div class="num" id="numA">000,000</div>
+ <div id="xA" class="ic" style="position:absolute;left:-22px;top:-22px;width:84px;height:84px;background:#d62b2b;opacity:0"><svg viewBox="0 0 24 24" style="width:46px;height:46px"><path d="M6 6l12 12M18 6L6 18"/></svg></div></div>
+<div id="loc" class="glass dark" style="left:36px;top:640px;height:96px;border-radius:48px;padding:0 30px 0 22px">
+ <div class="row" style="height:96px"><div class="ic" style="background:#fff"><svg viewBox="0 0 24 24" style="stroke:#111"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><span style="font-weight:800;font-size:38px">مركز محافظة بابل</span></div></div>
+<div id="vid" class="glass" style="border-radius:60px;overflow:hidden">
+ <div id="vidIn" class="row" style="justify-content:center;height:100%;flex-direction:column;gap:6px"><div class="ic" style="width:110px;height:110px"><svg viewBox="0 0 24 24" style="width:52px;height:52px;fill:#fff"><path d="M8 5v14l11-7z"/></svg></div><div id="vt" style="font-weight:800;font-size:46px">الجزء الثاني</div><div id="vs" style="font-weight:300;font-size:30px;color:#666">قريباً</div></div></div>
+<div id="pills">
+ <div class="pill glass"><div class="row" style="height:104px"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div><span>أني</span></div></div>
+ <div class="pill glass"><div class="row" style="height:104px"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div><span>أنت</span></div></div>
+ <div class="pill glass"><div class="row" style="height:104px"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div><span>السيد المسؤول</span></div></div>
+</div>
+<div id="cta" class="glass dark" style="left:250px;top:1738px;width:580px;height:122px;border-radius:61px;padding:0 30px">
+ <div class="row" style="height:122px;justify-content:center"><div class="ic" style="background:#fff;width:70px;height:70px"><svg viewBox="0 0 24 24" style="stroke:#111"><path d="M6 9a6 6 0 0112 0c0 6 2 7 2 7H4s2-1 2-7z"/><path d="M10 20a2 2 0 004 0"/></svg></div><div><div style="font-weight:800;font-size:44px;line-height:1.1">تابع الجزء الثاني</div><div style="font-weight:300;font-size:26px;opacity:.75">ما راح تتوقعون الرقم</div></div></div></div>
+</div></div>
+<script>
+const clamp=x=>Math.max(0,Math.min(1,x));
+const E={out:x=>1-Math.pow(1-x,3),back:x=>{const c=2.70158;return 1+c*Math.pow(x-1,3)+1.70158*Math.pow(x-1,2)}};
+const pr=(t,a,d)=>clamp((t-a)/d);
+// vis: returns {o,s} for window [a,b] with in/out durations
+function vis(t,a,b,din=.28,dout=.22){const i=pr(t,a,din), o=1-pr(t,b,dout);return {o:E.out(i)*o,s:.82+.18*E.back(i)*(1)*1+0*0, i, out:pr(t,b,dout)}}
+const S=[
+ {a:.6,b:3.96,w:"صراحة الفلوس اللي انصرفت على مشاريع المجاري".split(" "),big:[[1,"الفلوس",170],[6,"المجاري",170]]},
+ {a:4.29,b:5.63,w:"في مركز محافظة بابل".split(" "),big:[[3,"بابل",200]]},
+ {a:6.35,b:7.14,w:"أني ما ضابطها".split(" "),big:[[1,"ما ضابطها",150,[1,2]]]},
+ {a:7.75,b:10.94,w:"ولهذا انتظروني بفيديو ثاني راح أسولف لكم بالتفصيل".split(" "),big:[[1,"انتظروني",150],[7,"بالتفصيل",140]]},
+ {a:11.3,b:12.41,w:"إيش قد انصرفت".split(" "),big:[[0,"إيش قد؟",170,[0,1]]]},
+ {a:12.75,b:13.98,w:"على مجاري بابل".split(" "),big:[[1,"مجاري بابل",150,[1,2]]]},
+ {a:14.33,b:15.10,w:["والنتيجة"],big:[[0,"النتيجة",180]]},
+ {a:15.47,b:17.28,w:"أني وأنت والسيد المسؤول".split(" "),big:[[2,"السيد المسؤول",132,[2,3]]]},
+ {a:17.63,b:18.44,w:"يعرف شنو صار".split(" "),big:[[1,"شنو صار؟",170,[1,2]]]},
+];
+// word times by letter weight
+S.forEach(s=>{const wt=s.w.map(x=>x.length+1),T=wt.reduce((p,c)=>p+c,0);let acc=0;s.t=wt.map(x=>{const st=s.a+(s.b-s.a)*acc/T;acc+=x;return st});});
+const bigs=[];let k=0;
+S.forEach(s=>s.big.forEach((bg,j)=>{const el=document.createElement('div');el.className='big';el.textContent=bg[1];el.style.fontSize=bg[2]+'px';document.getElementById('shake').appendChild(el);
+ const a=s.t[bg[0]], nxt=s.big[j+1], b=nxt?s.t[nxt[0]]:s.b+.22;
+ bigs.push({el,a:Math.max(0,a-.04),b:Math.max(b,a+.55),x:[0,-110,110][k%3]});k++;
+ s.ex=(s.ex||[]).concat(bg[3]||[bg[0]]);}));
+const $=id=>document.getElementById(id);
+function setT(t){
+ // shake at 14.3
+ const sh=t>14.3&&t<14.8?(1-pr(t,14.3,.5)):0; $('shake').style.transform=`translate(${Math.sin(t*95)*11*sh}px,${Math.cos(t*80)*8*sh}px)`;
+ // bigs
+ bigs.forEach(g=>{const v=vis(t,g.a,g.b,.2,.18);const y=(1-E.back(pr(t,g.a,.22)))*40;
+  g.el.style.opacity=v.o; g.el.style.transform=`translate(${g.x}px,${y}px) scale(${.86+.14*E.back(pr(t,g.a,.22))})`;});
+ // small caption
+ let txt="",so=0,sx=0;
+ S.forEach((s,si)=>{if(t>=s.a-.02&&t<s.b+.3){const vw=[];s.w.forEach((w,i)=>{if(t>=s.t[i]&&!s.ex.includes(i))vw.push(w)});txt=vw.slice(-4).join(" ");so=E.out(pr(t,s.a,.15))*(1-pr(t,s.b+.05,.25));sx=[0,-110,110][(si+1)%3]}});
+ const sm=$('small');sm.textContent=txt;sm.style.opacity=txt?so:0;sm.style.transform=`translateX(${sx}px)`;
+ // stat card A (0.9-7.3) and B (11.3-14.6)
+ const rollTxt=()=>{const r=n=>Math.floor(Math.abs(Math.sin(n*12.9898)*43758.5453)%1000).toString().padStart(3,'0');const f=Math.floor(t*15);return r(f)+","+r(f+97)};
+ let A=vis(t,.9,7.0,.35,.35), B=vis(t,11.3,14.3,.35,.25);
+ let inA=t>=.9&&t<7.5, inB=t>=11.3&&t<14.7, sA=$('statA');
+ const v=inA?A:(inB?B:{o:0,s:.8});
+ sA.style.opacity=v.o; sA.style.transform=`scale(${v.s}) translateY(${(1-v.o)*-30}px)`;
+ $('numA').textContent=(inA&&t>=3.95)?"؟؟؟":rollTxt(); $('numA').style.direction=(inA&&t>=3.95)?'rtl':'ltr';
+ const xo=inA?E.back(pr(t,6.35,.25)):0; $('xA').style.opacity=inA?clamp(xo):0; $('xA').style.transform=`scale(${inA?xo:0})`;
+ // location pill
+ const L=vis(t,4.3,6.9,.3,.25), L2=vis(t,12.75,14.5,.3,.25), lc=$('loc');
+ const lv=t<10?L:L2; lc.style.opacity=lv.o; lc.style.transform=`scale(${lv.s}) translateX(${(1-lv.o)*-40}px)`;
+ lc.style.boxShadow=t>12.75&&t<14.5?`0 0 ${30+22*Math.sin(t*14)}px rgba(255,255,255,.65),0 22px 60px rgba(0,0,0,.3)`:'';
+ // vid card 7.9 pill -> 8.5 card -> exit 11.0
+ const V=vis(t,7.9,11.0,.3,.3), vi=$('vid'), ex=E.out(pr(t,8.45,.45));
+ const w=420+(660-420)*ex,h=108+(250-108)*ex; vi.style.width=w+'px';vi.style.height=h+'px';vi.style.left=(540-w/2)+'px';vi.style.top=66+'px';
+ vi.style.opacity=V.o;vi.style.transform=`scale(${V.s})`;
+ $('vt').style.fontSize=(34+12*ex)+'px';$('vs').style.opacity=ex;$('vs').style.height=ex<.1?0:'auto';
+ // pills row
+ const pl=document.querySelectorAll('.pill');[15.47,16.0,16.55].forEach((ta,i)=>{const p=pl[i],tt=S[7].t[i]-.05,vv=pr(t,tt,.28);const o=E.out(vv)*(1-pr(t,18.5,.3));p.style.opacity=o;p.style.transform=`scale(${.7+.3*E.back(vv)}) translateY(${(1-E.out(vv))*-24}px)`;});
+ // CTA
+ const c=pr(t,17.6,.35);const ct=$('cta');ct.style.opacity=E.out(c);ct.style.transform=`scale(${.8+.2*E.back(c)}) translateY(${(1-E.out(c))*40}px)`;
+}
+window.setT=setT;
+</script></body></html>
