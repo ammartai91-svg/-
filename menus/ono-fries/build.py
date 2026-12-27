@@ -19,17 +19,17 @@ def faces():
 
 # placeholder items: (name, description, price, kind, tag)
 SECTIONS = [
+ ("الفرايز المحمّلة", "وجبة كاملة بعلبة", [
+  ("سموكي رويال فرايز", "بطاطا، جبن شيدر، لحم مدخن، فطر، زيتون وصوص الباربكيو", None, "smoky", ""),
+  ("دجاج كرسبي", "قطع كرسبي ومايونيز بالعسل", "5,500", "chicken", ""),
+  ("لحم وجبن", "لحم مفروم متبّل وشيدر", "6,000", "beef", "جديد"),
+  ("رانش دجاج", "دجاج مشوي وصوص رانش", "5,000", "ranch", ""),
+  ("باربكيو", "دجاج، باربكيو وبصل مقرمش", "5,000", "bbq", "")]),
  ("الفرايز", "المقرمش على أصوله", [
   ("فرايز كلاسيك", "بطاطا مقرمشة وملح أونو", "2,000", "plain", ""),
   ("فرايز سبايسي", "خلطة حارة وصوص شطة", "3,000", "spicy", "حار"),
   ("فرايز بالجبن", "صوص شيدر ذائب", "3,500", "cheese", ""),
   ("فرايز بارميزان وثوم", "زبدة ثوم وبارميزان وبقدونس", "4,000", "parm", "")]),
- ("الفرايز المحمّلة", "وجبة كاملة بعلبة", [
-  ("أونو الخاص", "دجاج، شيدر، هالبينو وصوص أونو", "5,500", "ono", "الأكثر طلباً"),
-  ("دجاج كرسبي", "قطع كرسبي ومايونيز بالعسل", "5,500", "chicken", ""),
-  ("لحم وجبن", "لحم مفروم متبّل وشيدر", "6,000", "beef", "جديد"),
-  ("رانش دجاج", "دجاج مشوي وصوص رانش", "5,000", "ranch", ""),
-  ("باربكيو", "دجاج، باربكيو وبصل مقرمش", "5,000", "bbq", "")]),
  ("الإضافات والمشروبات", "كمّل الطلب", [
   ("صوص إضافي", "شيدر، رانش، ثوم أو أونو", "500", "dip", ""),
   ("مشروب غازي", "علبة باردة", "750", "soda", ""),
@@ -43,7 +43,7 @@ def art(kind, box, mark):
         return s + f'<path d="M26 55h68l-9 44q-1 7-9 7H44q-8 0-9-7z" fill="{box}"/><ellipse cx="60" cy="55" rx="36" ry="13" fill="#fff"/><ellipse cx="60" cy="55" rx="29" ry="9" fill="#F59A23"/></svg>'
     if kind in ("soda", "lemon"):
         c = "#C4432B" if kind == "soda" else "#F6D55C"
-        s += f'<path d="M36 36h48l-6 70q-1 6-7 6H49q-6 0-7-6z" fill="{c}"/><rect x="32" y="29" width="56" height="10" rx="4" fill="#fff" stroke="{box}" stroke-width="3"/><path d="M62 29l12-23h14" stroke="{box}" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="60" cy="72" r="15" fill="#fff"/><text x="60" y="76" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="11" fill="{DEEP}">ONO</text>'
+        s += f'<path d="M36 36h48l-6 70q-1 6-7 6H49q-6 0-7-6z" fill="{c}"/><rect x="32" y="29" width="56" height="10" rx="4" fill="#fff" stroke="{box}" stroke-width="3"/><path d="M62 29l12-23h14" stroke="{box}" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="60" cy="72" r="15" fill="#fff"/><text x="60" y="76" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="11" fill="{DEEP}">UNO</text>'
         if kind == "lemon":
             s += '<circle cx="34" cy="34" r="14" fill="#FFE04D" stroke="#fff" stroke-width="3"/><path d="M34 22v24M22 34h24" stroke="#fff" stroke-width="2"/>'
         return s + "</svg>"
@@ -63,7 +63,7 @@ def art(kind, box, mark):
     if kind == "beef": s += bits(30, "#6B3618", 3.6, 3) + drizzle("#FF9F1C")
     if kind == "ranch": s += bits(9, "#D99A55", 7, 5) + drizzle("#FFFDF3") + bits(12, "#4F7A28", 1.6, 1)
     if kind == "bbq": s += bits(8, "#A8521C", 7, 5) + drizzle("#5E1F0E") + bits(10, "#F1B65B", 3, 1.4)
-    s += f'<path d="M24 58q36 18 72 0l-9 50q-1 6-8 6H41q-7 0-8-6z" fill="{box}"/><text x="60" y="94" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="19" fill="{mark}">ONO</text></svg>'
+    s += f'<path d="M24 58q36 18 72 0l-9 50q-1 6-8 6H41q-7 0-8-6z" fill="{box}"/><text x="60" y="94" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="19" fill="{mark}">UNO</text></svg>'
     return s
 
 BASE = """
@@ -81,6 +81,7 @@ section{scroll-margin-top:60px;padding:0 14px}h2{font-family:var(--display);font
 .gal{position:relative;background:var(--photo)}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;direction:ltr;scrollbar-width:none}.track::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;aspect-ratio:4/3;scroll-snap-align:start;position:relative;overflow:hidden;display:grid;place-items:center}
+.slide.sq{aspect-ratio:1}.logoimg{width:74px;margin:0 auto 4px;border-radius:14px;display:block}
 .slide img{width:100%;height:100%;object-fit:cover}.slide svg{height:88%;width:auto}
 .slide.s2 svg{transform:scale(1.55) translateY(12%)}.slide.s3 svg{transform:rotate(-9deg) scale(1.12)}
 .in .slide>img,.in .slide>.ph{animation:drift 5s ease-in-out infinite alternate}.ph{height:100%;display:grid;place-items:center}
@@ -112,6 +113,8 @@ THEMES = {
     title=OLIVE, photo="#FFE6C9", bar=OLIVE, barink="#fff", line="0", shadow="0 10px 24px #5b633025", display="Cairo", box=OLIVE, mark=CREAM),
  "3-street": dict(bg=ORANGE, ink=DEEP, head=ORANGE, headink=DEEP, card=CREAM, cardink=DEEP, accent=OLIVE, accentink=CREAM,
     title=DEEP, photo="#FFDFB8", bar=DEEP, barink=CREAM, line=f"3px solid {DEEP}", shadow=f"6px 6px 0 {DEEP}", display="Lalezar", box=DEEP, mark=ORANGE),
+ "4-uno-brand": dict(bg="#0E6B2E", ink="#fff", head="#0E6B2E", headink="#fff", card="#0A5424", cardink="#fff", accent="#FFC70F", accentink="#123D1C",
+    title="#FFC70F", photo="#12752F", bar="#FFC70F", barink="#123D1C", line="2px solid #FFC70F", shadow="0 12px 26px #0006", display="Cairo", box="#D9261C", mark="#FFC70F"),
 }
 
 JS = """
@@ -137,12 +140,17 @@ $('#lines').onclick=e=>{const b=e.target.closest('button');if(b)change(b.dataset
 $('#bar').onclick=()=>$('dialog').showModal();$('#close').onclick=()=>$('dialog').close();$('#clear').onclick=()=>{cart={};draw()};
 """
 
+def uri(f):
+    return "data:image/jpeg;base64," + base64.b64encode(f.read_bytes()).decode()
+
 def slides(num, kind, t):
+    if kind == "smoky":
+        return "".join(f'<div class="slide sq"><img src="{uri(OUT / "photos" / f"smoky-{j}.jpg")}" alt="سموكي رويال فرايز"></div>' for j in (1, 2, 3))
     out = ""
     for j in (1, 2, 3):
         found = [f for e in ("jpg", "jpeg", "png", "webp") if (f := OUT / "photos" / f"{num:02d}-{j}.{e}").exists()]
         if found:
-            out += f'<div class="slide"><img src="photos/{found[0].name}" alt="" loading="lazy"></div>'
+            out += f'<div class="slide"><img src="{uri(found[0])}" alt="" loading="lazy"></div>'
         else:
             out += f'<div class="slide s{j}"><div class="ph">{art(kind, t["box"], t["mark"])}</div><em>مكان صورتك {j}</em></div>'
     return out
@@ -158,12 +166,14 @@ for name, t in THEMES.items():
             num += 1
             badge = f'<span class="tag">{tag}</span>' if tag else ""
             body += (f'<article class="card"><div class="gal">{badge}<div class="track">{slides(num, k, t)}</div><div class="dots"><i class="on"></i><i></i><i></i></div></div>'
-                     f'<div class="info"><h3>{n}</h3><p>{d}</p><div class="buy"><span class="price"><b>{p}</b><small>د.ع</small></span>'
-                     f'<button class="add" data-n="{n}" data-p="{p.replace(",", "")}">+ أضف</button></div></div></article>')
+                     f'<div class="info"><h3>{n}</h3><p>{d}</p><div class="buy">'
+                     + (f'<span class="price"><b>{p}</b><small>د.ع</small></span><button class="add" data-n="{n}" data-p="{p.replace(",", "")}">+ أضف</button>'
+                        if p else '<span class="price"><small>السعر ينضاف قريباً</small></span>')
+                     + '</div></div></article>')
         body += "</section>"
     (OUT / f"{name}.html").write_text(
         f'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أونو فرايز · المنيو</title><style>{font_css}{var}{BASE}</style></head>'
-        f'<body><main><header><div class="logo">أونو فرايز</div><p>اختار طلبك وإنت بالسرة 🍟</p></header><nav>{nav}</nav>{body}'
+        f'<body><main><header><img class="logoimg" src="{uri(OUT / "photos" / "logo.jpg")}" alt="UNO FRIES"><div class="logo">أونو فرايز</div><p>اختار طلبك وإنت بالسرة 🍟</p></header><nav>{nav}</nav>{body}'
         '<footer>أونو فرايز · جامعة المستقبل · محل 5<br>نموذج أولي · الآيتمات والأسعار والرسومات مؤقتة</footer></main>'
         '<button id="bar"><span id="count"></span><span id="sum"></span></button>'
         '<dialog><h3>طلبك</h3><div id="lines"></div><div class="total"><span>المجموع</span><span id="total"></span></div>'
