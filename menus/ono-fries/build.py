@@ -66,78 +66,106 @@ def art(kind, box, mark):
     s += f'<path d="M24 58q36 18 72 0l-9 50q-1 6-8 6H41q-7 0-8-6z" fill="{box}"/><text x="60" y="94" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="19" fill="{mark}">ONO</text></svg>'
     return s
 
-BASE = f"""*{{margin:0;padding:0;box-sizing:border-box}}body{{font-family:Cairo,sans-serif;-webkit-font-smoothing:antialiased}}
-main{{max-width:430px;margin:0 auto;overflow:hidden;min-height:100vh}}svg{{display:block;width:100%;height:auto}}
-.price b{{font-weight:900}}.price small{{font-size:.62em;font-weight:700;margin-inline-start:3px}}
-footer{{text-align:center;padding:22px 18px 26px;font-size:12px;line-height:2}}"""
+BASE = """
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}body{font-family:Cairo,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+main{max-width:460px;margin:0 auto;padding-bottom:110px}button{font:inherit;border:0;cursor:pointer;color:inherit}
+header{text-align:center;padding:26px 16px 16px;background:var(--head);color:var(--headink);border-radius:0 0 34px 34px}
+.logo{font-family:var(--display);font-size:54px;line-height:1.2;font-weight:900}header p{font-weight:700;font-size:14px}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;justify-content:center;padding:10px 8px;background:var(--bg)}
+nav button{background:var(--card);color:var(--cardink);border:var(--line);border-radius:30px;padding:5px 14px;font-size:13px;font-weight:700;transition:.25s}
+nav button.on{background:var(--accent);color:var(--accentink)}
+section{scroll-margin-top:60px;padding:0 14px}h2{font-family:var(--display);font-size:25px;margin:18px 4px 10px;color:var(--title)}
+.card{background:var(--card);color:var(--cardink);border:var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:22px}
+.js .card{opacity:0;transform:translateY(50px) scale(.95);transition:opacity .55s,transform .55s cubic-bezier(.2,.9,.3,1.2)}.js .card.in{opacity:1;transform:none}
+.gal{position:relative;background:var(--photo)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;direction:ltr;scrollbar-width:none}.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;aspect-ratio:4/3;scroll-snap-align:start;position:relative;overflow:hidden;display:grid;place-items:center}
+.slide img{width:100%;height:100%;object-fit:cover}.slide svg{height:88%;width:auto}
+.slide.s2 svg{transform:scale(1.55) translateY(12%)}.slide.s3 svg{transform:rotate(-9deg) scale(1.12)}
+.in .slide>img,.in .slide>.ph{animation:drift 5s ease-in-out infinite alternate}.ph{height:100%;display:grid;place-items:center}
+@keyframes drift{to{transform:scale(1.07) translateY(-4px)}}
+.slide em{position:absolute;left:10px;bottom:8px;font-style:normal;font-size:10px;font-weight:700;background:#0007;color:#fff;border-radius:20px;padding:0 9px}
+.dots{position:absolute;bottom:9px;right:0;left:0;display:flex;gap:5px;justify-content:center;direction:ltr;pointer-events:none}
+.dots i{width:7px;height:7px;border-radius:9px;background:var(--cardink);opacity:.28;transition:.3s}.dots i.on{width:22px;opacity:1}
+.tag{position:absolute;top:12px;right:12px;background:var(--accent);color:var(--accentink);border-radius:20px;padding:1px 12px;font-size:12px;font-weight:900;z-index:2}
+.info{padding:12px 16px 14px}h3{font-family:var(--display);font-size:21px;line-height:1.5}.info p{font-size:13px;line-height:1.8;opacity:.75}
+.buy{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.price b{font-size:25px;font-weight:900}.price small{font-size:13px;font-weight:700;margin-inline-start:4px}
+.add{background:var(--accent);color:var(--accentink);border-radius:30px;padding:7px 24px;font-weight:900;font-size:15px}.add:active{transform:scale(.9)}
+#bar{position:fixed;z-index:6;bottom:14px;left:50%;width:min(430px,calc(100% - 28px));transform:translate(-50%,160%);transition:transform .4s cubic-bezier(.2,.9,.3,1.3);
+background:var(--bar);color:var(--barink);border-radius:40px;padding:13px 22px;display:flex;justify-content:space-between;font-weight:900;box-shadow:0 8px 24px #0005}
+#bar.on{transform:translate(-50%,0)}#bar.bump{animation:bump .3s}@keyframes bump{50%{transform:translate(-50%,-8px) scale(1.04)}}
+dialog{border:0;border-radius:28px 28px 0 0;width:100%;max-width:460px;margin:auto auto 0;padding:20px;max-height:88vh;background:#fff;color:#2b3016}
+dialog::backdrop{background:#000a}.line{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed #0003;font-weight:700}.line span{flex:1}
+.line button{width:30px;height:30px;border-radius:50%;background:#FFB066;font-weight:900;font-size:17px}
+.total{display:flex;justify-content:space-between;font-size:24px;font-weight:900;margin:14px 0 4px}
+.hint{text-align:center;font-size:14px;font-weight:700;background:#FFF0DC;border-radius:14px;padding:8px;margin:10px 0}
+.acts{display:flex;gap:10px}.acts button{flex:1;border-radius:30px;padding:9px;font-weight:900;background:#eee}.acts button:first-child{background:#5B6330;color:#fff}
+footer{text-align:center;font-size:12px;line-height:2;padding:18px}
+@media (prefers-reduced-motion:reduce){.js .card{opacity:1;transform:none;transition:none}.in .slide>img,.in .slide>.ph{animation:none}html{scroll-behavior:auto}}
+"""
 
-def price(p): return f'<span class="price"><b>{p}</b><small>د.ع</small></span>'
-FOOT = "<footer>للطلب: 07XX XXX XXXX<br>العنوان وحسابات السوشيال تنضاف هنا<br>نموذج أولي · الآيتمات والأسعار مؤقتة</footer>"
+THEMES = {
+ "1-olive-premium": dict(bg=DEEP, ink=CREAM, head=DEEP, headink=ORANGE, card="#444B23", cardink=CREAM, accent=ORANGE, accentink=DEEP,
+    title=ORANGE, photo=OLIVE, bar=ORANGE, barink=DEEP, line="1px solid #ffffff1c", shadow="0 12px 26px #0006", display="Lalezar", box=ORANGE, mark=DEEP),
+ "2-fresh-cards": dict(bg=CREAM, ink=DEEP, head=ORANGE, headink=DEEP, card="#fff", cardink=DEEP, accent=OLIVE, accentink="#fff",
+    title=OLIVE, photo="#FFE6C9", bar=OLIVE, barink="#fff", line="0", shadow="0 10px 24px #5b633025", display="Cairo", box=OLIVE, mark=CREAM),
+ "3-street": dict(bg=ORANGE, ink=DEEP, head=ORANGE, headink=DEEP, card=CREAM, cardink=DEEP, accent=OLIVE, accentink=CREAM,
+    title=DEEP, photo="#FFDFB8", bar=DEEP, barink=CREAM, line=f"3px solid {DEEP}", shadow=f"6px 6px 0 {DEEP}", display="Lalezar", box=DEEP, mark=ORANGE),
+}
 
-def style_a():
-    css = f"""body{{background:#23270F}}main{{background:{DEEP};color:{CREAM}}}
-header{{text-align:center;padding:34px 20px 8px}}.logo{{font-family:Lalezar;font-size:64px;line-height:1.1;color:{ORANGE}}}
-.en{{font-weight:700;letter-spacing:9px;font-size:13px;direction:ltr}}.hero{{width:210px;margin:8px auto 0}}
-h2{{display:flex;align-items:center;gap:12px;color:{ORANGE};font-size:21px;padding:26px 22px 6px}}h2:after{{content:"";flex:1;height:1px;background:{ORANGE};opacity:.45}}
-.row{{display:flex;gap:14px;align-items:center;padding:12px 20px;border-bottom:1px solid #ffffff14}}
-.pic{{width:82px;flex:none;background:{OLIVE};border-radius:50%;padding:7px}}.txt{{flex:1}}h3{{font-size:16px}}p{{font-size:12px;color:#D5D6BF;line-height:1.7}}
-.tag{{display:inline-block;font-size:10px;font-weight:900;color:{DEEP};background:{ORANGE};border-radius:20px;padding:0 8px;margin-inline-start:6px}}
-.price{{color:{ORANGE};font-size:19px;white-space:nowrap}}footer{{color:#C9CBB0}}"""
-    body = f'<header><div class="logo">أونو فرايز</div><div class="en">ONO FRIES</div><div class="hero">{art("ono", ORANGE, DEEP)}</div></header>'
-    for title, _, items in SECTIONS:
-        body += f"<section><h2>{title}</h2>"
-        for n, d, p, k, t in items:
-            tag = f'<span class="tag">{t}</span>' if t else ""
-            body += f'<div class="row"><div class="pic">{art(k, ORANGE, DEEP)}</div><div class="txt"><h3>{n}{tag}</h3><p>{d}</p></div>{price(p)}</div>'
-        body += "</section>"
-    return css, body
+JS = """
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],fmt=n=>n.toLocaleString('en-US');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$$('.card').forEach(card=>{const t=card.querySelector('.track'),dots=[...card.querySelectorAll('.dots i')];let i=0,timer,held=false;
+ t.addEventListener('scroll',()=>{i=Math.round(t.scrollLeft/t.clientWidth);dots.forEach((d,n)=>d.classList.toggle('on',n===i))},{passive:true});
+ ['pointerdown','touchstart','wheel'].forEach(e=>t.addEventListener(e,()=>{held=true;clearInterval(timer)},{passive:true}));
+ new IntersectionObserver(([e])=>{clearInterval(timer);if(!e.isIntersecting)return;card.classList.add('in');
+  if(!held&&!calm)timer=setInterval(()=>t.scrollTo({left:(i+1)%dots.length*t.clientWidth,behavior:'smooth'}),3200)},{threshold:.35}).observe(card)});
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.to===e.target.id))}),{rootMargin:'-30% 0px -65% 0px'});
+$$('section').forEach(s=>spy.observe(s));
+$$('nav button').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.to).scrollIntoView());
+let cart={};
+function draw(){const k=Object.keys(cart),n=k.reduce((a,x)=>a+cart[x].q,0),sum=k.reduce((a,x)=>a+cart[x].q*cart[x].p,0);
+ $('#bar').classList.toggle('on',n>0);$('#count').textContent='طلبي ('+n+')';$('#sum').textContent=fmt(sum)+' د.ع';$('#total').textContent=fmt(sum)+' د.ع';
+ $('#lines').innerHTML=k.map(x=>`<div class="line"><span>${x}</span><button data-n="${x}" data-d="-1">−</button>${cart[x].q}<button data-n="${x}" data-d="1">+</button></div>`).join('');
+ if(!n)$('dialog').close()}
+function change(n,p,d){cart[n]=cart[n]||{q:0,p};cart[n].q+=d;if(cart[n].q<1)delete cart[n];draw()}
+$$('.add').forEach(b=>b.onclick=()=>{change(b.dataset.n,+b.dataset.p,1);const bar=$('#bar');bar.classList.remove('bump');void bar.offsetWidth;bar.classList.add('bump')});
+$('#lines').onclick=e=>{const b=e.target.closest('button');if(b)change(b.dataset.n,cart[b.dataset.n].p,+b.dataset.d)};
+$('#bar').onclick=()=>$('dialog').showModal();$('#close').onclick=()=>$('dialog').close();$('#clear').onclick=()=>{cart={};draw()};
+"""
 
-def style_b():
-    css = f"""body{{background:#EFE4CE}}main{{background:{CREAM};color:{DEEP}}}
-header{{background:{ORANGE};border-radius:0 0 46px 46px;display:flex;align-items:center;padding:26px 22px;gap:8px}}
-.brand{{flex:1}}.logo{{font-weight:900;font-size:36px;line-height:1.3}}header p{{font-weight:700;font-size:13px}}.hero{{width:145px}}
-h2{{font-size:22px;font-weight:900;padding:24px 18px 0;color:{OLIVE}}}.sub{{padding:0 18px 10px;font-size:12px;color:#8A8A6C}}
-.grid{{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}}
-.card{{background:#fff;border-radius:22px;padding:10px 10px 12px;box-shadow:0 6px 16px #5b633018;display:flex;flex-direction:column;position:relative}}
-.pic{{background:#FFE6C9;border-radius:16px;padding:6px 18px}}h3{{font-size:15px;margin-top:8px}}.card p{{font-size:11px;color:#77785F;line-height:1.7;flex:1}}
-.price{{align-self:flex-start;background:{OLIVE};color:#fff;border-radius:30px;padding:2px 14px;font-size:16px;margin-top:8px}}
-.tag{{position:absolute;top:6px;right:6px;background:{DEEP};color:{ORANGE};font-size:10px;font-weight:900;border-radius:20px;padding:2px 9px}}
-.wide{{grid-column:1/-1;flex-direction:row;gap:12px;align-items:center;background:{OLIVE};color:#fff}}.wide .pic{{width:150px;flex:none;padding:8px}}
-.wide p{{color:#E9EBD5}}.wide .price{{background:{ORANGE};color:{DEEP};display:inline-block}}footer{{background:{OLIVE};color:#fff;margin-top:26px;border-radius:36px 36px 0 0}}"""
-    body = f'<header><div class="brand"><div class="logo">أونو فرايز</div><p>قرمشة تفتح النفس</p></div><div class="hero">{art("cheese", OLIVE, CREAM)}</div></header>'
-    for title, sub, items in SECTIONS:
-        body += f'<section><h2>{title}</h2><div class="sub">{sub}</div><div class="grid">'
-        for n, d, p, k, t in items:
-            tag = f'<span class="tag">{t}</span>' if t else ""
-            pic = f'<div class="pic">{art(k, OLIVE, CREAM)}</div>'
-            if k in ("ono", "lemon"):
-                body += f'<article class="card wide">{tag}{pic}<div><h3>{n}</h3><p>{d}</p>{price(p)}</div></article>'
-            else:
-                body += f'<article class="card">{tag}{pic}<h3>{n}</h3><p>{d}</p>{price(p)}</article>'
-        body += "</div></section>"
-    return css, body
-
-def style_c():
-    css = f"""body{{background:#E89A52}}main{{background:{ORANGE};color:{DEEP}}}
-header{{text-align:center;padding:28px 16px 0}}.logo{{font-family:Lalezar;font-size:88px;line-height:1.05;color:{DEEP};text-shadow:4px 4px 0 {CREAM}}}
-.slogan{{display:inline-block;background:{DEEP};color:{CREAM};font-family:Lalezar;font-size:20px;padding:0 18px;transform:rotate(-3deg);margin-top:6px}}
-.block{{margin:24px 14px 0;background:{CREAM};border:3px solid {DEEP};border-radius:20px;box-shadow:6px 6px 0 {DEEP};padding:4px 12px 10px}}
-h2{{font-family:Lalezar;font-weight:400;font-size:27px;background:{OLIVE};color:{CREAM};border:3px solid {DEEP};border-radius:12px;display:table;margin:-18px auto 6px;padding:0 22px;transform:rotate(-2deg)}}
-.row{{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:2px dashed #343a1b40}}.row:last-child{{border:0}}
-.pic{{width:74px;flex:none}}.txt{{flex:1;min-width:0}}h3{{font-family:Lalezar;font-weight:400;font-size:21px;line-height:1.4}}p{{font-size:11px;font-weight:700;color:{OLIVE};line-height:1.6}}
-.price{{font-family:Cairo;background:{ORANGE};border:2px solid {DEEP};border-radius:10px;padding:2px 8px;font-size:17px;white-space:nowrap;transform:rotate(-3deg)}}
-.tag{{display:inline-block;background:#D7431F;color:#fff;font-size:10px;font-weight:900;border-radius:5px;padding:0 7px;transform:rotate(-4deg);margin-inline-start:6px;font-family:Cairo;vertical-align:middle}}
-footer{{font-weight:700}}"""
-    body = f'<header><div class="logo">أونو فرايز</div><div class="slogan">وحدة ما تكفي!</div></header>'
-    for title, _, items in SECTIONS:
-        body += f'<section class="block"><h2>{title}</h2>'
-        for n, d, p, k, t in items:
-            tag = f'<span class="tag">{t}</span>' if t else ""
-            body += f'<div class="row"><div class="pic">{art(k, DEEP, ORANGE)}</div><div class="txt"><h3>{n}{tag}</h3><p>{d}</p></div>{price(p)}</div>'
-        body += "</section>"
-    return css, body
+def slides(num, kind, t):
+    out = ""
+    for j in (1, 2, 3):
+        found = [f for e in ("jpg", "jpeg", "png", "webp") if (f := OUT / "photos" / f"{num:02d}-{j}.{e}").exists()]
+        if found:
+            out += f'<div class="slide"><img src="photos/{found[0].name}" alt="" loading="lazy"></div>'
+        else:
+            out += f'<div class="slide s{j}"><div class="ph">{art(kind, t["box"], t["mark"])}</div><em>مكان صورتك {j}</em></div>'
+    return out
 
 font_css = faces()
-for name, fn in [("1-olive-premium", style_a), ("2-fresh-cards", style_b), ("3-street", style_c)]:
-    css, body = fn()
-    (OUT / f"{name}.html").write_text(f'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أونو فرايز · المنيو</title><style>{font_css}{BASE}{css}</style></head><body><main>{body}{FOOT}</main></body></html>')
+for name, t in THEMES.items():
+    var = ":root{" + ";".join(f"--{k}:{v}" for k, v in t.items() if k not in ("box", "mark")) + "}"
+    nav, body, num = "", "", 0
+    for s, (title, _, items) in enumerate(SECTIONS):
+        nav += f'<button data-to="s{s}"{" class=on" if not s else ""}>{title.replace(" والمشروبات", " ومشروبات")}</button>'
+        body += f'<section id="s{s}"><h2>{title}</h2>'
+        for n, d, p, k, tag in items:
+            num += 1
+            badge = f'<span class="tag">{tag}</span>' if tag else ""
+            body += (f'<article class="card"><div class="gal">{badge}<div class="track">{slides(num, k, t)}</div><div class="dots"><i class="on"></i><i></i><i></i></div></div>'
+                     f'<div class="info"><h3>{n}</h3><p>{d}</p><div class="buy"><span class="price"><b>{p}</b><small>د.ع</small></span>'
+                     f'<button class="add" data-n="{n}" data-p="{p.replace(",", "")}">+ أضف</button></div></div></article>')
+        body += "</section>"
+    (OUT / f"{name}.html").write_text(
+        f'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أونو فرايز · المنيو</title><style>{font_css}{var}{BASE}</style></head>'
+        f'<body><main><header><div class="logo">أونو فرايز</div><p>اختار طلبك وإنت بالسرة 🍟</p></header><nav>{nav}</nav>{body}'
+        '<footer>أونو فرايز · جامعة المستقبل · محل 5<br>نموذج أولي · الآيتمات والأسعار والرسومات مؤقتة</footer></main>'
+        '<button id="bar"><span id="count"></span><span id="sum"></span></button>'
+        '<dialog><h3>طلبك</h3><div id="lines"></div><div class="total"><span>المجموع</span><span id="total"></span></div>'
+        '<div class="hint">اعرض هاي الشاشة على الكاشير 👆</div><div class="acts"><button id="close">أكمل الاختيار</button><button id="clear">امسح الطلب</button></div></dialog>'
+        f'<script>{JS}</script></body></html>')
