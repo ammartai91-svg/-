@@ -113,8 +113,8 @@ THEMES = {
     title=OLIVE, photo="#FFE6C9", bar=OLIVE, barink="#fff", line="0", shadow="0 10px 24px #5b633025", display="Cairo", box=OLIVE, mark=CREAM),
  "3-street": dict(bg=ORANGE, ink=DEEP, head=ORANGE, headink=DEEP, card=CREAM, cardink=DEEP, accent=OLIVE, accentink=CREAM,
     title=DEEP, photo="#FFDFB8", bar=DEEP, barink=CREAM, line=f"3px solid {DEEP}", shadow=f"6px 6px 0 {DEEP}", display="Lalezar", box=DEEP, mark=ORANGE),
- "4-uno-brand": dict(bg="#0E6B2E", ink="#fff", head="#0E6B2E", headink="#fff", card="#0A5424", cardink="#fff", accent="#FFC70F", accentink="#123D1C",
-    title="#FFC70F", photo="#12752F", bar="#FFC70F", barink="#123D1C", line="2px solid #FFC70F", shadow="0 12px 26px #0006", display="Cairo", box="#D9261C", mark="#FFC70F"),
+ "4-uno-brand": dict(bg="#165F2C", ink="#fff", head="#165F2C", headink="#fff", card="#104A21", cardink="#fff", accent="#E1AB21", accentink="#123D1C",
+    title="#E1AB21", photo="#165F2C", bar="#E1AB21", barink="#123D1C", line="2px solid #E1AB21", shadow="0 12px 26px #0006", display="Cairo", box="#D9261C", mark="#E1AB21"),
 }
 
 JS = """
